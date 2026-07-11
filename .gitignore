@@ -1,0 +1,15 @@
+# Ignore Python caches
+__pycache__/
+*.pyc
+
+# Ignore model checkpoints (large binary files >700MB)
+checkpoints/
+*.pt
+*.pth
+
+# Ignore generated datasets and tokenizers
+data/
+*.model
+*.vocab
+*.jsonl
+*.txt
