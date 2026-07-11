@@ -43,8 +43,23 @@ graph TD
     end
     
     %% Output Generation
-    dec_norm3 --> gen_proj[Linear Projection]
+    dec_norm3 --> gen_proj[Linear Projection & Softmax]
     gen_proj --> out_tokens[Output Hindi Tokens]
+
+    %% Class Definitions for Coloring
+    classDef inputClass fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1;
+    classDef tokenClass fill:#E8EAF6,stroke:#3F51B5,stroke-width:1px,color:#1A237E;
+    classDef encoderClass fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20;
+    classDef decoderClass fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px,color:#E65100;
+    classDef normClass fill:#F3E5F5,stroke:#7B1FA2,stroke-width:1.5px,color:#4A148C;
+    classDef outputClass fill:#E0F2F1,stroke:#004D40,stroke-width:2px,color:#004D40;
+    
+    class src_input,tgt_input inputClass;
+    class src_tok,tgt_tok,src_emb,src_pe,tgt_emb,tgt_pe tokenClass;
+    class enc_stack,enc_sa,enc_ff encoderClass;
+    class dec_stack,dec_sa,dec_ca,dec_ff decoderClass;
+    class enc_norm1,enc_norm2,dec_norm1,dec_norm2,dec_norm3 normClass;
+    class gen_proj,out_tokens outputClass;
 ```
 
 ### Key Modules Built from Scratch:
@@ -95,7 +110,13 @@ To print Devanagari script characters correctly without crashes or garbage outpu
 chcp 65001
 ```
 
-### 2. Launch the Interface
+### 2. Download the Model Checkpoint
+Since the model checkpoint is excluded from this repository due to Git file size limits, you must download it manually to run inference:
+1. Download **[best_model.pt](https://drive.google.com/file/d/1h9oz71VP2xaRWKMVXTUTnS-IS_W0wb0w/view?usp=sharing)** from Google Drive.
+2. Create a folder named `checkpoints` in the project root directory.
+3. Place the downloaded `best_model.pt` file inside the `checkpoints/` directory.
+
+### 3. Launch the Interface
 Start the interactive translator script:
 ```bash
 python translate.py
@@ -114,3 +135,5 @@ Hindi:   वह बैंक में काम करता है
 * `preprocess.py`: Processes the HuggingFace IITB dataset and trains BPE models.
 * `train.py`: Launches the training loop with Cosine Warmup scheduling and gradient accumulation.
 * `model/transformer.py`: Contains custom Transformer implementations.
+
+Download the pretrained model from [here](https://drive.google.com/file/d/1h9oz71VP2xaRWKMVXTUTnS-IS_W0wb0w/view?usp=sharing).
